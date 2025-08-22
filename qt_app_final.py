@@ -18,17 +18,22 @@ class StartWindow(QWidget):
         self.setWindowTitle("Product Manager")
         self.setGeometry(100, 80, 900, 400)
 
+        #The main Layout
         main_layout = QVBoxLayout(self)
 
+        #Layou for Customer and Staff Login Part
         secondary_layout = QHBoxLayout()
 
+        #To make visible separator For Staff and Customer
         separator = QFrame()
         separator.setFrameShape(QFrame.Shape.VLine)
         separator.setFrameShadow(QFrame.Shadow.Sunken)
 
+        #Link for Signing Up
         new_user_link = QCommandLinkButton("New User?", "Click to Register...")
         new_user_link.clicked.connect(self.ask_signup)
 
+        #Staff Login
         staff_layout = QVBoxLayout(self)
         staff_layout.setObjectName("staff_layout")
 
@@ -59,6 +64,7 @@ class StartWindow(QWidget):
         staff_login_button.setMinimumSize(360, 60)
         staff_layout.addWidget(staff_login_button, alignment=Qt.AlignmentFlag.AlignHCenter)
 
+        #Customer Login
         customer_layout = QVBoxLayout(self)
 
         customer_login_title = QLabel("Customer Log-In")
@@ -88,6 +94,7 @@ class StartWindow(QWidget):
         customer_login_button.setMinimumSize(360, 60)
         customer_layout.addWidget(customer_login_button, alignment=Qt.AlignmentFlag.AlignHCenter)
 
+        #Adding all layouts to Main Layout
         secondary_layout.addSpacing(15)
         secondary_layout.addLayout(staff_layout)
         secondary_layout.addSpacing(15)
