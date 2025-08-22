@@ -9,6 +9,8 @@ from cart import CartBilling
 from db_auth import get_db_path
 import sqlite3
 
+from db_manager import *
+
 
 class ProductTab(QWidget):
     def __init__(self, customer_id, tabs_widget, billing_tab, shared_cart):
@@ -64,10 +66,7 @@ class ProductTab(QWidget):
 
     def load_prod(self):
         try:
-            conn = sqlite3.connect(self.db_path)
-            cur = conn.cursor()
-            cur.execute("SELECT name,brand,description,discount,selling_price,stock FROM products")
-            products = cur.fetchall()
+            products = load_all_products(self,'customer')
 
             self.product_table_widget.clearContents()  # Clear existing table contents
             self.product_table_widget.setRowCount(0)  # Reset row count
@@ -79,9 +78,8 @@ class ProductTab(QWidget):
                     item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled)
                     self.product_table_widget.setItem(row, column, item)
 
-            conn.close()
         except Exception as e:
-            QMessageBox.warning(self, 'Database Error', str(e))
+            QMessageBox.warning(self, 'Displaying Error', str(e))
 
     def add_to_cart(self):
         try:

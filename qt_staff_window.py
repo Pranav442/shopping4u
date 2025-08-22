@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import QApplication, QMainWindow, QTableWidget, QTableWidge
     QComboBox, QPushButton, QFormLayout, QSplitter, QWidget, QVBoxLayout, QMessageBox, QTabWidget, \
     QHBoxLayout, QTextEdit, QLabel, QAbstractItemView
 
+from db_manager import *
 from db_auth import get_db_path
 from product_list import add_product
 
@@ -212,10 +213,7 @@ class StaffWindow(QWidget):
 
     def load_prod(self):
         try:
-            conn = sqlite3.connect(get_db_path())
-            cur = conn.cursor()
-            cur.execute("SELECT * FROM products")
-            products = cur.fetchall()
+            products = load_all_products(self,'staff')
 
             self.table_widget.clearContents()  # Clear existing table contents
             self.table_widget.setRowCount(0)  # Reset row count
@@ -227,9 +225,8 @@ class StaffWindow(QWidget):
                     item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled)
                     self.table_widget.setItem(row, column, item)
 
-            conn.close()
         except Exception as e:
-            QMessageBox.warning(self, 'Database Error', str(e))
+            QMessageBox.warning(self, 'Display Error', str(e))
 
     def delete_prod(self):
         try:
